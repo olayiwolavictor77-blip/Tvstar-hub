@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:sans-serif;background:#0f0f0f;color:white;padding:15px;margin:0}
+h1{text-align:center}
+.tabs{display:flex;gap:5px;flex-wrap:wrap}
+.tabs button{flex:1;background:#333;color:white;padding:10px;border:none;border-radius:10px;min-width:70px}
+.tabs button.active{background:#facc15;color:black}
+.card{background:#1e1e1e;padding:15px;border-radius:15px;margin:10px 0}
+.vip-card{background:linear-gradient(135deg,#facc15,#f97316);color:black;padding:15px;border-radius:15px;margin:10px 0}
+.pay-card{background:#fff;color:black;padding:15px;border-radius:15px;margin:10px 0}
+button.main{background:#facc15;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px}
+button.paybtn{background:#22c55e;color:white;border:none;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;font-size:16px}
+button.opay{background:#6a00ff;color:white;border:none;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
+button.monie{background:#ff6b00;color:white;border:none;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:5px 0;background:#333;color:white;box-sizing:border-box}
+.hidden{display:none}
+.green{color:#22c55e}.red{color:#ef4444}.yellow{color:#facc15}
+.lock{font-size:40px;text-align:center}
+</style>
+</head>
+<body>
+<h1>⭐ TVSTAR ⭐</h1>
+<p id="user" style="text-align:center">Welcome!</p>
+
+<div class="tabs">
+<button onclick="show('tips')" id="b-tips" class="active">Tips</button>
+<button onclick="show('live')" id="b-live">Live</button>
+<button onclick="show('checker')" id="b-checker">Checker</button>
+<button onclick="show('vip')" id="b-vip">👑 VIP</button>
+<button onclick="show('admin')" id="b-admin">Admin</button>
+</div>
+
+<!-- FREE TIPS -->
+<div id="tips">
+<div class="card"><h3>🔥 FREE TIPS</h3><div id="tipsList"></div></div>
+<div class="card"><h3>💰 BANKER</h3><p>Man City vs Leeds - Over 1.5 @1.35</p></div>
+<div class="card"><p>Want sure 5+ odds? Join VIP 👑</p><button class="main" onclick="show('vip')">Go VIP</button></div>
+</div>
+
+<!-- LIVE -->
+<div id="live" class="hidden">
+<div class="card"><h3>📊 LIVE SCORES</h3><p>Arsenal 2-4 Real Madrid - FT</p><p>Jezero 1-1 Mornar - FT</p><p>Delta 1-3 Proxy - FT</p><p>Bournemouth vs Plzen - Tonight 9pm</p></div>
+</div>
+
+<!-- CHECKER -->
+<div id="checker" class="hidden">
+<div class="card"><h3>🎫 BET SLIP CHECKER</h3>
+<input id="code" placeholder="e.g JKODBR">
+<button class="main" onclick="checkSlip()">Check My Ticket</button>
+<p id="checkResult"></p></div>
+</div>
+
+<!-- VIP -->
+<div id="vip" class="hidden">
+<div class="vip-card"><h3>👑 TVSTAR VIP</h3><p>5+ Odds Daily • 100% Analyzed • Correct Score</p></div>
+
+<div id="vipLocked">
+<div class="card"><div class="lock">🔒</div><h3 style="text-align:center">VIP Locked</h3>
+<p style="text-align:center">Pay to unlock today's VIP tips</p></div>
+
+<!-- AUTOMATIC PAYMENT -->
+<div class="pay-card">
+<h3>💳 PAY AUTOMATICALLY</h3>
+<p>Select Plan:</p>
+<select id="plan" onchange="updatePrice()">
+<option value="1000">Daily VIP - ₦1,000</option>
+<option value="5000">Weekly VIP - ₦5,000</option>
+<option value="15000">Monthly VIP - ₦15,000</option>
+</select>
+<p id="priceText"><b>Total: ₦1,000</b></p>
+
+<button class="opay" onclick="payOpay()">Pay with Opay 💜</button>
+<button class="monie" onclick="payMonie()">Pay with Moniepoint 🧡</button>
+<button class="paybtn" onclick="payBank()">Pay with Bank Transfer / Paystack</button>
+
+<p style="font-size:13
